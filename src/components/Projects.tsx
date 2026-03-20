@@ -15,7 +15,7 @@ interface Project {
 const PROJECTS: Project[] = [
   {
     tag: "SaaS Platform",
-    tagColor: "#22c55e",
+    tagColor: "#0ea5e9",
     title: "Ganesha Fitness",
     description:
       "AI-powered gym management SaaS dengan QR-based exercise library, member tracking, dan intelligent workout recommendations. Dibangun untuk scale dari hari pertama.",
@@ -57,10 +57,10 @@ export default function Projects() {
           transition={{ duration: 0.5 }}
           className="flex items-center gap-3 mb-14"
         >
-          <span className="font-mono text-xs text-[#22c55e] tracking-[0.2em] uppercase">
+          <span className="font-mono text-xs text-[#0ea5e9] tracking-[0.2em] uppercase">
             02 / Projects
           </span>
-          <div className="h-px w-12 bg-gradient-to-r from-[#22c55e]/50 to-transparent" />
+          <div className="h-px w-12 bg-gradient-to-r from-[#0ea5e9]/50 to-transparent" />
         </motion.div>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">

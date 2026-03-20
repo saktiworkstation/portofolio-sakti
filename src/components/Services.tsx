@@ -95,10 +95,10 @@ export default function Services() {
           transition={{ duration: 0.5 }}
           className="flex items-center gap-3 mb-14"
         >
-          <span className="font-mono text-xs text-[#22c55e] tracking-[0.2em] uppercase">
+          <span className="font-mono text-xs text-[#0ea5e9] tracking-[0.2em] uppercase">
             03 / Services
           </span>
-          <div className="h-px w-12 bg-gradient-to-r from-[#22c55e]/50 to-transparent" />
+          <div className="h-px w-12 bg-gradient-to-r from-[#0ea5e9]/50 to-transparent" />
         </motion.div>
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
@@ -130,10 +130,10 @@ export default function Services() {
                 delay: i * 0.1,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="group p-7 bg-[#0f0f11] border border-[#1a1a1f] rounded-2xl hover:border-[#22c55e]/20 hover:bg-[#111113] transition-all duration-300"
+              className="group p-7 bg-[#0f0f11] border border-[#1a1a1f] rounded-2xl hover:border-[#0ea5e9]/20 hover:bg-[#111113] transition-all duration-300"
             >
               {/* Icon */}
-              <div className="w-10 h-10 bg-[#22c55e]/8 border border-[#22c55e]/15 rounded-xl flex items-center justify-center text-[#22c55e] mb-6 group-hover:bg-[#22c55e]/15 group-hover:border-[#22c55e]/30 transition-all duration-300">
+              <div className="w-10 h-10 bg-[#0ea5e9]/8 border border-[#0ea5e9]/15 rounded-xl flex items-center justify-center text-[#0ea5e9] mb-6 group-hover:bg-[#0ea5e9]/15 group-hover:border-[#0ea5e9]/30 transition-all duration-300">
                 {service.icon}
               </div>
 
@@ -151,7 +151,7 @@ export default function Services() {
               <ul className="space-y-2">
                 {service.features.map((feature) => (
                   <li key={feature} className="flex items-center gap-2.5">
-                    <span className="w-1 h-1 rounded-full bg-[#22c55e] flex-shrink-0" />
+                    <span className="w-1 h-1 rounded-full bg-[#0ea5e9] flex-shrink-0" />
                     <span className="font-mono text-[11px] text-[#4a4a5a] group-hover:text-[#5a5a6a] transition-colors duration-200">
                       {feature}
                     </span>

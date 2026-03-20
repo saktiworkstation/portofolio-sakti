@@ -44,13 +44,13 @@ export default function Navbar() {
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="flex items-center gap-2.5 group"
           >
-            <div className="w-8 h-8 bg-[#22c55e] rounded-lg flex items-center justify-center shadow-[0_0_12px_rgba(34,197,94,0.4)] group-hover:shadow-[0_0_20px_rgba(34,197,94,0.6)] transition-shadow duration-300">
+            <div className="w-8 h-8 bg-[#0ea5e9] rounded-lg flex items-center justify-center shadow-[0_0_12px_rgba(14,165,233,0.4)] group-hover:shadow-[0_0_20px_rgba(14,165,233,0.6)] transition-shadow duration-300">
               <span className="font-heading font-bold text-sm text-[#0a0a0b] leading-none">
                 SK
               </span>
             </div>
             <span className="font-heading font-semibold text-[#f8f8f8] hidden sm:block tracking-tight">
-              Sakti<span className="text-[#22c55e]">.</span>
+              Sakti<span className="text-[#0ea5e9]">.</span>
             </span>
           </button>
 
@@ -63,12 +63,12 @@ export default function Navbar() {
                 className="relative px-4 py-2 font-body text-sm text-[#8b8b9a] hover:text-[#f8f8f8] transition-colors duration-200 group"
               >
                 {link.label}
-                <span className="absolute bottom-1.5 left-4 right-4 h-px bg-[#22c55e] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
+                <span className="absolute bottom-1.5 left-4 right-4 h-px bg-[#0ea5e9] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left" />
               </button>
             ))}
             <button
               onClick={() => scrollTo("#contact")}
-              className="ml-4 px-4 py-2 bg-[#22c55e] text-[#0a0a0b] font-body font-semibold text-sm rounded-lg hover:bg-[#16a34a] transition-colors duration-200 hover:shadow-[0_0_16px_rgba(34,197,94,0.3)]"
+              className="ml-4 px-4 py-2 bg-[#0ea5e9] text-[#0a0a0b] font-body font-semibold text-sm rounded-lg hover:bg-[#0284c7] transition-colors duration-200 hover:shadow-[0_0_16px_rgba(14,165,233,0.3)]"
             >
               Hire Me
             </button>
@@ -120,7 +120,7 @@ export default function Navbar() {
             ))}
             <button
               onClick={() => scrollTo("#contact")}
-              className="mt-2 py-3 bg-[#22c55e] text-[#0a0a0b] font-semibold font-body rounded-lg text-sm"
+              className="mt-2 py-3 bg-[#0ea5e9] text-[#0a0a0b] font-semibold font-body rounded-lg text-sm"
             >
               Hire Me
             </button>

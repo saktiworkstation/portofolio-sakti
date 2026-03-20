@@ -15,7 +15,7 @@ export default function Footer() {
         >
           {/* Left — branding */}
           <div className="flex items-center gap-2.5">
-            <div className="w-6 h-6 bg-[#22c55e] rounded flex items-center justify-center">
+            <div className="w-6 h-6 bg-[#0ea5e9] rounded flex items-center justify-center">
               <span className="font-heading font-bold text-[10px] text-[#0a0a0b] leading-none">
                 SK
               </span>
@@ -32,8 +32,8 @@ export default function Footer() {
 
           {/* Right — availability */}
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e] animate-pulse" />
-            <span className="font-mono text-[11px] text-[#22c55e]/70">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0ea5e9] animate-pulse" />
+            <span className="font-mono text-[11px] text-[#0ea5e9]/70">
               Open for work
             </span>
           </div>

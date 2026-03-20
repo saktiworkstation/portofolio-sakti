@@ -27,7 +27,7 @@ export default function MouseGradient() {
 
       el.style.background = `radial-gradient(
         circle 900px at ${currentX}px ${currentY}px,
-        rgba(34, 197, 94, 0.065),
+        rgba(14, 165, 233, 0.065),
         transparent 65%
       )`;
 

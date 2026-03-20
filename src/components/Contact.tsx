@@ -54,10 +54,10 @@ export default function Contact() {
           transition={{ duration: 0.5 }}
           className="flex items-center gap-3 mb-14"
         >
-          <span className="font-mono text-xs text-[#22c55e] tracking-[0.2em] uppercase">
+          <span className="font-mono text-xs text-[#0ea5e9] tracking-[0.2em] uppercase">
             04 / Contact
           </span>
-          <div className="h-px w-12 bg-gradient-to-r from-[#22c55e]/50 to-transparent" />
+          <div className="h-px w-12 bg-gradient-to-r from-[#0ea5e9]/50 to-transparent" />
         </motion.div>
 
         {/* Heading block */}
@@ -100,23 +100,23 @@ export default function Contact() {
               }}
               whileHover={{ scale: 1.02, y: -2 }}
               whileTap={{ scale: 0.98 }}
-              className="group flex-1 flex items-center gap-4 p-5 bg-[#0f0f11] border border-[#1a1a1f] rounded-2xl hover:border-[#22c55e]/30 hover:bg-[#111113] transition-all duration-300"
+              className="group flex-1 flex items-center gap-4 p-5 bg-[#0f0f11] border border-[#1a1a1f] rounded-2xl hover:border-[#0ea5e9]/30 hover:bg-[#111113] transition-all duration-300"
             >
-              <div className="w-11 h-11 bg-[#22c55e]/8 border border-[#22c55e]/15 rounded-xl flex items-center justify-center text-[#22c55e] group-hover:bg-[#22c55e]/15 group-hover:border-[#22c55e]/35 transition-all duration-300 flex-shrink-0">
+              <div className="w-11 h-11 bg-[#0ea5e9]/8 border border-[#0ea5e9]/15 rounded-xl flex items-center justify-center text-[#0ea5e9] group-hover:bg-[#0ea5e9]/15 group-hover:border-[#0ea5e9]/35 transition-all duration-300 flex-shrink-0">
                 {contact.icon}
               </div>
               <div className="min-w-0">
                 <p className="font-mono text-[11px] text-[#3a3a48] tracking-widest uppercase mb-1">
                   {contact.type}
                 </p>
-                <p className="font-body text-sm text-[#c0c0c8] group-hover:text-[#22c55e] transition-colors duration-200 truncate">
+                <p className="font-body text-sm text-[#c0c0c8] group-hover:text-[#0ea5e9] transition-colors duration-200 truncate">
                   {contact.value}
                 </p>
                 <p className="font-mono text-[10px] text-[#3a3a48] mt-0.5">
                   {contact.label}
                 </p>
               </div>
-              <span className="ml-auto text-[#2a2a35] group-hover:text-[#22c55e]/50 transition-colors duration-200 flex-shrink-0">
+              <span className="ml-auto text-[#2a2a35] group-hover:text-[#0ea5e9]/50 transition-colors duration-200 flex-shrink-0">
                 ↗
               </span>
             </motion.a>
@@ -132,8 +132,8 @@ export default function Contact() {
           className="mt-8 flex items-center gap-2.5"
         >
           <div className="relative flex items-center justify-center">
-            <span className="absolute w-3 h-3 rounded-full bg-[#22c55e] opacity-30 animate-ping" />
-            <span className="relative w-1.5 h-1.5 rounded-full bg-[#22c55e]" />
+            <span className="absolute w-3 h-3 rounded-full bg-[#0ea5e9] opacity-30 animate-ping" />
+            <span className="relative w-1.5 h-1.5 rounded-full bg-[#0ea5e9]" />
           </div>
           <p className="font-mono text-xs text-[#4a4a5a]">
             Typically respond within 24 hours

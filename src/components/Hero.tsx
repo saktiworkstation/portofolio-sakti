@@ -32,7 +32,7 @@ export default function Hero() {
     <section className="relative min-h-screen flex items-center justify-center px-6 pt-16">
       {/* Subtle radial glow behind hero */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div className="w-[600px] h-[600px] rounded-full bg-[#22c55e] opacity-[0.035] blur-[120px]" />
+        <div className="w-[600px] h-[600px] rounded-full bg-[#0ea5e9] opacity-[0.035] blur-[120px]" />
       </div>
 
       <motion.div
@@ -43,12 +43,12 @@ export default function Hero() {
       >
         {/* Available badge */}
         <motion.div variants={item} className="flex justify-center mb-8">
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#22c55e]/8 border border-[#22c55e]/20 backdrop-blur-sm">
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#0ea5e9]/8 border border-[#0ea5e9]/20 backdrop-blur-sm">
             <div className="relative flex items-center justify-center">
-              <span className="absolute w-3 h-3 rounded-full bg-[#22c55e] opacity-40 animate-ping" />
-              <span className="relative w-2 h-2 rounded-full bg-[#22c55e]" />
+              <span className="absolute w-3 h-3 rounded-full bg-[#0ea5e9] opacity-40 animate-ping" />
+              <span className="relative w-2 h-2 rounded-full bg-[#0ea5e9]" />
             </div>
-            <span className="font-mono text-xs text-[#22c55e] font-medium tracking-widest uppercase">
+            <span className="font-mono text-xs text-[#0ea5e9] font-medium tracking-widest uppercase">
               Available for Projects
             </span>
           </div>
@@ -88,7 +88,7 @@ export default function Hero() {
         >
           <button
             onClick={() => scrollTo("#contact")}
-            className="group flex items-center gap-2 px-6 py-3.5 bg-[#22c55e] text-[#0a0a0b] font-body font-semibold text-sm rounded-xl hover:bg-[#16a34a] transition-all duration-200 hover:scale-[1.03] active:scale-[0.97] shadow-[0_0_20px_rgba(34,197,94,0.25)] hover:shadow-[0_0_32px_rgba(34,197,94,0.45)]"
+            className="group flex items-center gap-2 px-6 py-3.5 bg-[#0ea5e9] text-[#0a0a0b] font-body font-semibold text-sm rounded-xl hover:bg-[#0284c7] transition-all duration-200 hover:scale-[1.03] active:scale-[0.97] shadow-[0_0_20px_rgba(14,165,233,0.25)] hover:shadow-[0_0_32px_rgba(14,165,233,0.45)]"
           >
             Start a Project
             <span className="group-hover:translate-x-0.5 transition-transform duration-200">
@@ -97,7 +97,7 @@ export default function Hero() {
           </button>
           <button
             onClick={() => scrollTo("#projects")}
-            className="flex items-center gap-2 px-6 py-3.5 bg-transparent border border-[#1e1e22] text-[#f8f8f8] font-body font-semibold text-sm rounded-xl hover:border-[#22c55e]/30 hover:bg-[#22c55e]/5 transition-all duration-200 hover:scale-[1.03] active:scale-[0.97]"
+            className="flex items-center gap-2 px-6 py-3.5 bg-transparent border border-[#1e1e22] text-[#f8f8f8] font-body font-semibold text-sm rounded-xl hover:border-[#0ea5e9]/30 hover:bg-[#0ea5e9]/5 transition-all duration-200 hover:scale-[1.03] active:scale-[0.97]"
           >
             View Work
           </button>
@@ -110,7 +110,7 @@ export default function Hero() {
         >
           <button
             onClick={() => scrollTo("#about")}
-            className="flex flex-col items-center gap-2 text-[#4a4a5a] hover:text-[#22c55e]/60 transition-colors duration-300 group"
+            className="flex flex-col items-center gap-2 text-[#4a4a5a] hover:text-[#0ea5e9]/60 transition-colors duration-300 group"
             aria-label="Scroll to about"
           >
             <span className="font-mono text-[10px] tracking-[0.3em] uppercase">
@@ -119,7 +119,7 @@ export default function Hero() {
             <motion.div
               animate={{ y: [0, 5, 0] }}
               transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              className="w-[1.5px] h-8 bg-gradient-to-b from-[#22c55e]/40 to-transparent rounded-full"
+              className="w-[1.5px] h-8 bg-gradient-to-b from-[#0ea5e9]/40 to-transparent rounded-full"
             />
           </button>
         </motion.div>

@@ -20,9 +20,9 @@ const config: Config = {
           raised: "#17171b",
         },
         accent: {
-          DEFAULT: "#22c55e",
-          dark: "#16a34a",
-          muted: "rgba(34, 197, 94, 0.08)",
+          DEFAULT: "#0ea5e9",
+          dark: "#0284c7",
+          muted: "rgba(14, 165, 233, 0.08)",
         },
         ink: {
           primary: "#f8f8f8",

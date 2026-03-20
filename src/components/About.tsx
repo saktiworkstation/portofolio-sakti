@@ -47,10 +47,10 @@ export default function About() {
           transition={{ duration: 0.5 }}
           className="flex items-center gap-3 mb-14"
         >
-          <span className="font-mono text-xs text-[#22c55e] tracking-[0.2em] uppercase">
+          <span className="font-mono text-xs text-[#0ea5e9] tracking-[0.2em] uppercase">
             01 / About
           </span>
-          <div className="h-px w-12 bg-gradient-to-r from-[#22c55e]/50 to-transparent" />
+          <div className="h-px w-12 bg-gradient-to-r from-[#0ea5e9]/50 to-transparent" />
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-14 xl:gap-24">
@@ -104,9 +104,9 @@ export default function About() {
                     delay: 0.15 + i * 0.08,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="p-6 bg-[#111113] border border-[#1e1e22] rounded-2xl hover:border-[#22c55e]/25 transition-all duration-300 group"
+                  className="p-6 bg-[#111113] border border-[#1e1e22] rounded-2xl hover:border-[#0ea5e9]/25 transition-all duration-300 group"
                 >
-                  <div className="font-heading font-bold text-3xl text-[#22c55e] mb-1.5 group-hover:text-[#4ade80] transition-colors duration-300">
+                  <div className="font-heading font-bold text-3xl text-[#0ea5e9] mb-1.5 group-hover:text-[#38bdf8] transition-colors duration-300">
                     {stat.value}
                   </div>
                   <div className="font-mono text-[11px] text-[#4a4a5a] tracking-widest uppercase">
@@ -137,7 +137,7 @@ export default function About() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.3, delay: 0.35 + i * 0.04 }}
-                className="font-mono text-xs px-3 py-1.5 bg-[#111113] border border-[#1e1e22] text-[#6a6a7a] rounded-lg hover:border-[#22c55e]/30 hover:text-[#22c55e] hover:bg-[#22c55e]/5 transition-all duration-200 cursor-default"
+                className="font-mono text-xs px-3 py-1.5 bg-[#111113] border border-[#1e1e22] text-[#6a6a7a] rounded-lg hover:border-[#0ea5e9]/30 hover:text-[#0ea5e9] hover:bg-[#0ea5e9]/5 transition-all duration-200 cursor-default"
               >
                 {tech}
               </motion.span>
