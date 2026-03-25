@@ -6,21 +6,25 @@ import { motion, useInView } from "framer-motion";
 const STATS = [
   { value: "3+", label: "Years Building" },
   { value: "10+", label: "Projects Delivered" },
-  { value: "SaaS", label: "In Production" },
+  { value: "2", label: "SaaS In Production" },
   { value: "Full", label: "Stack Coverage" },
 ];
 
 const TECH_STACK = [
   "Next.js",
   "React",
+  "TypeScript",
   "Node.js",
   "Python",
   "Flask",
   "PostgreSQL",
+  "Supabase",
   "Tailwind CSS",
+  "shadcn/ui",
+  "Zustand",
+  "React Query",
   "Vercel",
   "Git",
-  "Godot",
 ];
 
 function fadeUp(delay = 0) {
@@ -63,24 +67,17 @@ export default function About() {
 
             <motion.div {...fadeUp(0.1)} className="space-y-4 font-body text-[#8b8b9a] leading-relaxed text-[15px]">
               <p>
-                I&apos;m a full-stack developer and project manager focused on building
-                high-quality web apps and SaaS products. I combine clean code
-                with thoughtful UX to deliver solutions that actually work in
-                production — not just on localhost.
+                I&apos;m a full-stack developer specializing in building
+                production-grade web applications and SaaS platforms. From
+                healthcare management systems to AI-powered fitness platforms —
+                I architect, develop, and deploy complete solutions.
               </p>
               <p>
-                Currently pursuing S1 Informatika at{" "}
+                Currently studying Informatics at{" "}
                 <span className="text-[#d0d0d8]">
                   Universitas Amikom Yogyakarta
-                </span>
-                , while actively taking on freelance projects and building my
-                own SaaS products. I believe in shipping fast, iterating, and
-                learning in public.
-              </p>
-              <p>
-                From designing database schemas to building pixel-perfect UIs,
-                I&apos;m comfortable across the full stack — and I prefer working on
-                projects that have real impact.
+                </span>{" "}
+                while actively shipping production software.
               </p>
             </motion.div>
           </div>

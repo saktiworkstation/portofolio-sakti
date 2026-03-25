@@ -71,7 +71,15 @@ export default function Hero() {
           variants={item}
           className="font-heading text-lg md:text-xl text-[#8b8b9a] mb-2 tracking-wide"
         >
-          Full-Stack Developer &amp; SaaS Builder
+          Full-Stack Developer &amp; SaaS Architect
+        </motion.p>
+
+        {/* Description */}
+        <motion.p
+          variants={item}
+          className="font-body text-sm md:text-[15px] text-[#6a6a7a] mb-4 max-w-2xl mx-auto leading-relaxed"
+        >
+          I build production-grade web applications and SaaS platforms. From healthcare management systems to e-commerce dashboards — architected, developed, and deployed.
         </motion.p>
 
         <motion.p
@@ -128,7 +136,7 @@ export default function Hero() {
       {/* Decorative corner text */}
       <div className="absolute bottom-8 left-8 hidden lg:block">
         <p className="font-mono text-[10px] text-[#2a2a35] tracking-widest rotate-0">
-          PORTFOLIO — 2025
+          PORTFOLIO — 2026
         </p>
       </div>
     </section>

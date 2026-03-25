@@ -4,81 +4,39 @@ import { motion } from "framer-motion";
 
 const SERVICES = [
   {
-    icon: (
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <rect x="3" y="3" width="18" height="18" rx="2.5" />
-        <path d="M3 9h18" />
-        <path d="M9 21V9" />
-      </svg>
-    ),
-    title: "Website & Web App",
+    icon: <span className="text-base font-bold">◆</span>,
+    title: "SaaS & Web Applications",
     description:
-      "Clean, fast, and scalable websites and web applications. From landing pages to full-featured dashboards — built with Next.js and modern tooling.",
+      "End-to-end SaaS platforms with multi-role authentication, real-time databases, analytics dashboards, and production deployment.",
+    features: [
+      "Multi-role authentication",
+      "Real-time databases",
+      "Analytics dashboards",
+      "Production deployment",
+    ],
+  },
+  {
+    icon: <span className="text-base font-bold">◈</span>,
+    title: "Website & Landing Page",
+    description:
+      "Modern websites, company profiles, landing pages, and e-commerce showcases with premium design and smooth animations.",
     features: [
       "Responsive & mobile-first",
+      "Premium UI design",
+      "Smooth animations",
       "SEO optimized",
-      "Performance-first architecture",
-      "CMS & API integration",
     ],
   },
   {
-    icon: (
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-      </svg>
-    ),
-    title: "SaaS Development",
+    icon: <span className="text-base font-bold">◇</span>,
+    title: "Dashboard & Admin Panel",
     description:
-      "End-to-end SaaS product development. From architecture to deployment — auth, billing, dashboards, and everything your product needs to scale.",
+      "Data-rich dashboards with interactive charts, CRUD systems, role management, and API integrations.",
     features: [
-      "Auth & user management",
-      "Subscription & billing",
-      "API development",
-      "Cloud deployment",
-    ],
-  },
-  {
-    icon: (
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <polyline points="16 18 22 12 16 6" />
-        <polyline points="8 6 2 12 8 18" />
-      </svg>
-    ),
-    title: "Full-Stack Solutions",
-    description:
-      "Complete full-stack development from front to back. APIs, databases, complex integrations, and business logic. If it runs on the web, I can build it.",
-    features: [
-      "REST & GraphQL APIs",
-      "Database design",
-      "Third-party integrations",
-      "Technical consulting",
+      "Interactive charts",
+      "CRUD systems",
+      "Role management",
+      "API integrations",
     ],
   },
 ];

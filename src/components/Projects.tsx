@@ -10,38 +10,99 @@ interface Project {
   tech: string[];
   highlight: string;
   year: string;
+  link: string;
+  featured?: boolean;
 }
 
 const PROJECTS: Project[] = [
   {
-    tag: "SaaS Platform",
-    tagColor: "#0ea5e9",
+    tag: "Healthcare SaaS Platform",
+    tagColor: "#0d9488",
+    title: "MedFlow",
+    description:
+      "Production-grade healthcare management platform untuk klinik di Indonesia. Multi-role system (6 role), rekam medis elektronik format SOAP, appointment scheduling, resep & farmasi, billing & invoice, analytics dashboard real-time, audit logging, command palette, PWA-ready, dan i18n (ID/EN).",
+    tech: ["Next.js 14", "TypeScript", "Supabase", "Tailwind CSS", "shadcn/ui", "Zustand", "React Query", "Recharts", "Framer Motion"],
+    highlight: "Enterprise SaaS — Production-grade platform",
+    year: "2025",
+    link: "https://med-flow-nine.vercel.app/",
+    featured: true,
+  },
+  {
+    tag: "AI-Powered SaaS",
+    tagColor: "#22c55e",
     title: "Ganesha Fitness",
     description:
-      "AI-powered gym management SaaS dengan QR-based exercise library, member tracking, dan intelligent workout recommendations. Dibangun untuk scale dari hari pertama.",
+      "AI-powered gym management SaaS dengan QR-based exercise library, member tracking, dan intelligent workout recommendations. Built untuk gym owners yang ingin modernisasi operasional.",
     tech: ["Next.js", "Flask", "PostgreSQL", "AI/ML", "Vercel"],
     highlight: "Production SaaS — Live & serving real users",
     year: "2024",
+    link: "https://ganeshafitness.id",
   },
   {
-    tag: "Client Website",
-    tagColor: "#f472b6",
-    title: "adyra.my.id",
+    tag: "Productivity Web App",
+    tagColor: "#3b82f6",
+    title: "Daily Hustle & Daily Glow",
     description:
-      "Professional portfolio & brand hub untuk beauty content creator untuk brand partnerships dan kolaborasi kreatif. Desain dioptimalkan untuk konversi dan personal branding.",
+      "Personalized productivity tracker dengan Supabase backend. Fitur: daily/weekly checklist, income tracker, journal dengan mood tracking, milestone system, dan streak counter. Dua versi dengan tema berbeda.",
+    tech: ["Next.js 14", "Supabase", "Tailwind CSS", "Recharts", "Framer Motion"],
+    highlight: "Full-stack App — Real-time database",
+    year: "2025",
+    link: "https://sakti-task.vercel.app/",
+  },
+  {
+    tag: "Analytics Dashboard",
+    tagColor: "#3b82f6",
+    title: "Toko ai Dashboard",
+    description:
+      "E-commerce analytics dashboard dengan KPI metrics, revenue charts, order management table, sales category breakdown, dan top product rankings. Sidebar navigation dengan responsive design.",
+    tech: ["Next.js", "React", "Tailwind CSS", "Recharts", "shadcn/ui"],
+    highlight: "Dashboard — Data visualization",
+    year: "2025",
+    link: "https://toko-ai-gamma.vercel.app/",
+  },
+  {
+    tag: "E-commerce Showcase",
+    tagColor: "#a0522d",
+    title: "Tenun Nusa",
+    description:
+      "Premium e-commerce product showcase untuk brand fashion tenun Indonesia. Product grid dengan filtering, brand story, testimoni, newsletter, dan shopping cart UI.",
+    tech: ["Next.js", "Tailwind CSS", "Framer Motion"],
+    highlight: "E-commerce — Premium UI design",
+    year: "2025",
+    link: "https://tenun-nusa.vercel.app/",
+  },
+  {
+    tag: "Landing Page",
+    tagColor: "#d4a574",
+    title: "Kopi Senja",
+    description:
+      "Atmospheric landing page untuk specialty coffee shop dengan dark moody theme, parallax effects, menu showcase, dan location info.",
+    tech: ["Next.js", "Tailwind CSS", "Framer Motion"],
+    highlight: "Landing Page — Atmospheric design",
+    year: "2025",
+    link: "https://kopi-senja-silk.vercel.app/",
+  },
+  {
+    tag: "Company Profile",
+    tagColor: "#f97316",
+    title: "Nusantara Kreatif",
+    description:
+      "Professional company profile untuk creative agency dengan light theme, service cards, portfolio gallery, testimoni, dan contact form.",
+    tech: ["Next.js", "Tailwind CSS", "Framer Motion"],
+    highlight: "Company Profile — Clean & modern",
+    year: "2025",
+    link: "https://nusantara-kreatif.vercel.app/",
+  },
+  {
+    tag: "Creator Portfolio",
+    tagColor: "#f472b6",
+    title: "Portofolio Beauty Influencer",
+    description:
+      "Portfolio website profesional untuk beauty content creator, didesain untuk brand partnership dan showcase konten.",
     tech: ["Next.js", "Tailwind CSS", "Responsive Design"],
     highlight: "Client project — Delivered & deployed",
     year: "2024",
-  },
-  {
-    tag: "Game Project",
-    tagColor: "#a78bfa",
-    title: "Reaping Misery",
-    description:
-      "Story-driven RPG game dengan custom narrative systems dan atmospheric horror design rooted in Indonesian folklore. Sistem narasi yang dibangun dari nol menggunakan GDScript.",
-    tech: ["Godot 4", "GDScript", "Game Design", "Narrative Systems"],
-    highlight: "Indie game — Design to deployment",
-    year: "2024",
+    link: "https://adyra.my.id",
   },
 ];
 
@@ -96,11 +157,17 @@ export default function Projects() {
                 delay: i * 0.1,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="group relative overflow-hidden rounded-2xl border border-[#1a1a1f] bg-[#0f0f11] hover:bg-[#111113] transition-colors duration-300"
+              className={`group relative overflow-hidden rounded-2xl border bg-[#0f0f11] hover:bg-[#111113] transition-colors duration-300 ${
+                project.featured
+                  ? "border-[#0d9488]/30 ring-1 ring-[#0d9488]/10"
+                  : "border-[#1a1a1f]"
+              }`}
             >
               {/* Left accent line */}
               <div
-                className="absolute left-0 top-0 bottom-0 w-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-400"
+                className={`absolute left-0 top-0 bottom-0 w-[2px] transition-opacity duration-400 ${
+                  project.featured ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                }`}
                 style={{
                   background: `linear-gradient(to bottom, transparent, ${project.tagColor}, transparent)`,
                 }}
@@ -114,10 +181,21 @@ export default function Projects() {
                 }}
               />
 
-              <div className="relative p-7 md:p-9">
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative block p-7 md:p-9"
+              >
                 {/* Top row */}
                 <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
                   <div className="flex items-center gap-3 flex-wrap">
+                    {/* Featured badge */}
+                    {project.featured && (
+                      <span className="font-mono text-[10px] px-2 py-0.5 rounded-md font-semibold tracking-wider uppercase bg-[#0d9488]/15 text-[#0d9488] border border-[#0d9488]/30">
+                        ★ Featured
+                      </span>
+                    )}
                     {/* Tag pill */}
                     <span
                       className="font-mono text-[11px] px-2.5 py-1 rounded-md font-medium tracking-wide"
@@ -144,7 +222,9 @@ export default function Projects() {
                 </div>
 
                 {/* Title */}
-                <h3 className="font-heading font-bold text-xl md:text-2xl text-[#e8e8ec] mb-3 group-hover:text-[#f8f8f8] transition-colors duration-200">
+                <h3 className={`font-heading font-bold text-[#e8e8ec] mb-3 group-hover:text-[#f8f8f8] transition-colors duration-200 ${
+                  project.featured ? "text-2xl md:text-3xl" : "text-xl md:text-2xl"
+                }`}>
                   {project.title}
                 </h3>
 
@@ -178,7 +258,7 @@ export default function Projects() {
                     </span>
                   </div>
                 </div>
-              </div>
+              </a>
             </motion.article>
           ))}
         </div>
