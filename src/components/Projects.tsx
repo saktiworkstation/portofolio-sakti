@@ -129,17 +129,34 @@ const PROJECTS: Project[] = [
   },
 ];
 
-const CARD_H = 340;
-const GAP = 20;
-const STEP = CARD_H + GAP;
-const CONTAINER_H = 520;
-const CENTER_TOP = (CONTAINER_H - CARD_H) / 2;
-
 export default function Projects() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const lastScrollRef = useRef(0);
   const touchStartY = useRef(0);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+
+  // Layout math
+  // Desktop: center card fully visible + ~155px peek top & bottom (3 visible)
+  // Mobile:  center card near top + ~90px peek bottom only (2 visible)
+  const CARD_H = isMobile ? 240 : 280;
+  const GAP = isMobile ? 16 : 20;
+  const STEP = CARD_H + GAP;
+  const CONTAINER_H = isMobile ? 370 : 640;
+  // Desktop CENTER_TOP=180 → offset±1 peek = 640-(180+300)=160px > mask(5%)=32px ✓
+  // Mobile  CENTER_TOP=16  → offset+1 peek = 370-(16+256)=98px  > mask(10%)=37px ✓
+  const CENTER_TOP = isMobile ? 16 : (CONTAINER_H - CARD_H) / 2;
+  const MASK = isMobile
+    ? "linear-gradient(to bottom, transparent 0%, black 10%, black 88%, transparent 100%)"
+    : "linear-gradient(to bottom, transparent 0%, black 5%, black 95%, transparent 100%)";
 
   const navigate = useCallback((dir: 1 | -1) => {
     setActiveIndex((prev) => {
@@ -211,10 +228,9 @@ export default function Projects() {
             className="relative flex-1 overflow-hidden select-none"
             style={{
               height: CONTAINER_H,
-              maskImage:
-                "linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%)",
-              WebkitMaskImage:
-                "linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%)",
+              maskImage: MASK,
+              WebkitMaskImage: MASK,
+              transition: "height 0.3s ease",
             }}
             onTouchStart={(e) => {
               touchStartY.current = e.touches[0].clientY;
@@ -246,6 +262,7 @@ export default function Projects() {
                     height: CARD_H,
                     zIndex: isCenter ? 10 : 5,
                     pointerEvents: isCenter ? "auto" : "none",
+                    transition: "top 0.3s ease, height 0.3s ease",
                   }}
                   className={`overflow-hidden rounded-2xl border bg-[#0f0f11] ${
                     project.featured
@@ -281,7 +298,7 @@ export default function Projects() {
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="relative block p-6 md:p-8 h-full"
+                    className="relative block p-4 md:p-6 h-full"
                   >
                     {/* Top row */}
                     <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
@@ -326,7 +343,7 @@ export default function Projects() {
                     </h3>
 
                     {/* Description */}
-                    <p className="font-body text-[#6a6a7a] text-sm leading-relaxed mb-5 max-w-2xl line-clamp-3">
+                    <p className="font-body text-[#6a6a7a] text-sm leading-relaxed mb-3 md:mb-5 max-w-2xl line-clamp-2 md:line-clamp-3">
                       {project.description}
                     </p>
 
@@ -364,38 +381,45 @@ export default function Projects() {
           </div>
 
           {/* Side navigation */}
-          <div className="flex flex-col items-center gap-3 pt-2 pb-2 flex-shrink-0">
+          <div className="flex flex-col items-center gap-3 flex-shrink-0 w-12">
+            {/* Up arrow */}
             <button
               onClick={() => navigate(-1)}
               disabled={activeIndex === 0}
-              className="w-7 h-7 flex items-center justify-center text-[#3a3a48] hover:text-[#0ea5e9] disabled:opacity-20 disabled:cursor-not-allowed transition-colors duration-200 text-base"
+              className="w-11 h-11 flex items-center justify-center rounded-xl bg-[#0f0f11] border border-[#1e1e22] text-[#6a6a7a] hover:text-[#0ea5e9] hover:border-[#0ea5e9]/40 hover:bg-[#111116] disabled:opacity-20 disabled:cursor-not-allowed transition-all duration-200"
               aria-label="Previous project"
             >
-              ↑
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m18 15-6-6-6 6" />
+              </svg>
             </button>
 
-            <div className="flex flex-col items-center gap-1.5">
+            {/* Dots track */}
+            <div className="flex flex-col items-center gap-[6px] py-1">
               {PROJECTS.map((_, i) => (
                 <button
                   key={i}
                   onClick={() => setActiveIndex(i)}
-                  aria-label={`Go to project ${i + 1}`}
+                  aria-label={`Project ${i + 1}`}
                   className={`rounded-full transition-all duration-300 ${
                     i === activeIndex
-                      ? "w-[3px] h-6 bg-[#0ea5e9]"
-                      : "w-[3px] h-[5px] bg-[#2a2a35] hover:bg-[#3a3a48]"
+                      ? "w-[6px] h-7 bg-[#0ea5e9] shadow-[0_0_8px_rgba(14,165,233,0.5)]"
+                      : "w-[6px] h-[6px] bg-[#252530] hover:bg-[#3a3a4a]"
                   }`}
                 />
               ))}
             </div>
 
+            {/* Down arrow */}
             <button
               onClick={() => navigate(1)}
               disabled={activeIndex === PROJECTS.length - 1}
-              className="w-7 h-7 flex items-center justify-center text-[#3a3a48] hover:text-[#0ea5e9] disabled:opacity-20 disabled:cursor-not-allowed transition-colors duration-200 text-base"
+              className="w-11 h-11 flex items-center justify-center rounded-xl bg-[#0f0f11] border border-[#1e1e22] text-[#6a6a7a] hover:text-[#0ea5e9] hover:border-[#0ea5e9]/40 hover:bg-[#111116] disabled:opacity-20 disabled:cursor-not-allowed transition-all duration-200"
               aria-label="Next project"
             >
-              ↓
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
             </button>
           </div>
         </div>
