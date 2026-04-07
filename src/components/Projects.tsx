@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useRef, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
 
 interface Project {
@@ -21,7 +22,7 @@ const PROJECTS: Project[] = [
     title: "MedFlow",
     description:
       "Production-grade healthcare management platform untuk klinik di Indonesia. Multi-role system (6 role), rekam medis elektronik format SOAP, appointment scheduling, resep & farmasi, billing & invoice, analytics dashboard real-time, audit logging, command palette, PWA-ready, dan i18n (ID/EN).",
-    tech: ["Next.js 14", "TypeScript", "Supabase", "Tailwind CSS", "shadcn/ui", "Zustand", "React Query", "Recharts", "Framer Motion"],
+    tech: ["Next.js 14", "TypeScript", "Supabase", "Tailwind CSS", "shadcn/ui", "Zustand", "React Query", "Recharts"],
     highlight: "Enterprise SaaS — Production-grade platform",
     year: "2025",
     link: "https://med-flow-nine.vercel.app/",
@@ -37,6 +38,28 @@ const PROJECTS: Project[] = [
     highlight: "Production SaaS — Live & serving real users",
     year: "2024",
     link: "https://ganeshafitness.id",
+  },
+  {
+    tag: "Hotel Management",
+    tagColor: "#6366f1",
+    title: "Hotel PMS Dashboard",
+    description:
+      "Dashboard Property Management System untuk kebutuhan internal hotel. Fitur: room management, reservasi, check-in/check-out, billing, dan laporan operasional real-time untuk staff hotel.",
+    tech: ["Next.js", "React", "Tailwind CSS", "Recharts", "shadcn/ui"],
+    highlight: "Internal Tool — Hotel operations",
+    year: "2025",
+    link: "https://dashboard-hotel-pms.vercel.app/",
+  },
+  {
+    tag: "E-commerce Catalog",
+    tagColor: "#92400e",
+    title: "Amora House",
+    description:
+      "Katalog online kerajinan kulit premium. Showcase produk tas, dompet, dan aksesori kulit handmade dengan tampilan elegan, detail produk lengkap, dan pengalaman belanja yang memikat.",
+    tech: ["Next.js", "Tailwind CSS", "Framer Motion"],
+    highlight: "Client project — Live catalog",
+    year: "2025",
+    link: "https://amora-house.vercel.app/",
   },
   {
     tag: "Productivity Web App",
@@ -106,7 +129,43 @@ const PROJECTS: Project[] = [
   },
 ];
 
+const CARD_H = 340;
+const GAP = 20;
+const STEP = CARD_H + GAP;
+const CONTAINER_H = 520;
+const CENTER_TOP = (CONTAINER_H - CARD_H) / 2;
+
 export default function Projects() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const lastScrollRef = useRef(0);
+  const touchStartY = useRef(0);
+
+  const navigate = useCallback((dir: 1 | -1) => {
+    setActiveIndex((prev) => {
+      const next = prev + dir;
+      return next >= 0 && next < PROJECTS.length ? next : prev;
+    });
+  }, []);
+
+  // Non-passive wheel listener to prevent page scroll
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const handler = (e: WheelEvent) => {
+      e.preventDefault();
+      const now = Date.now();
+      if (now - lastScrollRef.current < 550) return;
+      lastScrollRef.current = now;
+      setActiveIndex((prev) => {
+        const next = prev + (e.deltaY > 0 ? 1 : -1);
+        return next >= 0 && next < PROJECTS.length ? next : prev;
+      });
+    };
+    el.addEventListener("wheel", handler, { passive: false });
+    return () => el.removeEventListener("wheel", handler);
+  }, []);
+
   return (
     <section id="projects" className="py-28 px-6">
       <div className="max-w-6xl mx-auto">
@@ -124,7 +183,7 @@ export default function Projects() {
           <div className="h-px w-12 bg-gradient-to-r from-[#0ea5e9]/50 to-transparent" />
         </motion.div>
 
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -141,126 +200,220 @@ export default function Projects() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="font-mono text-xs text-[#3a3a48] tracking-widest"
           >
-            {PROJECTS.length} projects
+            {PROJECTS.length} projects — scroll to explore
           </motion.p>
         </div>
 
-        <div className="space-y-4">
-          {PROJECTS.map((project, i) => (
-            <motion.article
-              key={project.title}
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{
-                duration: 0.55,
-                delay: i * 0.1,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className={`group relative overflow-hidden rounded-2xl border bg-[#0f0f11] hover:bg-[#111113] transition-colors duration-300 ${
-                project.featured
-                  ? "border-[#0d9488]/30 ring-1 ring-[#0d9488]/10"
-                  : "border-[#1a1a1f]"
-              }`}
-            >
-              {/* Left accent line */}
-              <div
-                className={`absolute left-0 top-0 bottom-0 w-[2px] transition-opacity duration-400 ${
-                  project.featured ? "opacity-100" : "opacity-0 group-hover:opacity-100"
-                }`}
-                style={{
-                  background: `linear-gradient(to bottom, transparent, ${project.tagColor}, transparent)`,
-                }}
-              />
+        <div className="flex gap-4 items-start">
+          {/* Carousel */}
+          <div
+            ref={containerRef}
+            className="relative flex-1 overflow-hidden select-none"
+            style={{
+              height: CONTAINER_H,
+              maskImage:
+                "linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%)",
+              WebkitMaskImage:
+                "linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%)",
+            }}
+            onTouchStart={(e) => {
+              touchStartY.current = e.touches[0].clientY;
+            }}
+            onTouchEnd={(e) => {
+              const diff = touchStartY.current - e.changedTouches[0].clientY;
+              if (Math.abs(diff) > 40) navigate(diff > 0 ? 1 : -1);
+            }}
+          >
+            {PROJECTS.map((project, i) => {
+              const offset = i - activeIndex;
+              const isCenter = offset === 0;
+              const isNear = Math.abs(offset) === 1;
 
-              {/* Subtle hover glow */}
-              <div
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl"
-                style={{
-                  background: `radial-gradient(circle at 0% 50%, ${project.tagColor}08 0%, transparent 50%)`,
-                }}
-              />
+              return (
+                <motion.article
+                  key={project.title}
+                  animate={{
+                    y: offset * STEP,
+                    scale: isCenter ? 1 : 0.93,
+                    opacity: isCenter ? 1 : isNear ? 0.32 : 0,
+                  }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  style={{
+                    position: "absolute",
+                    top: CENTER_TOP,
+                    left: 0,
+                    right: 0,
+                    height: CARD_H,
+                    zIndex: isCenter ? 10 : 5,
+                    pointerEvents: isCenter ? "auto" : "none",
+                  }}
+                  className={`overflow-hidden rounded-2xl border bg-[#0f0f11] ${
+                    project.featured
+                      ? "border-[#0d9488]/30 ring-1 ring-[#0d9488]/10"
+                      : "border-[#1a1a1f]"
+                  } ${isCenter ? "hover:bg-[#111113] transition-colors duration-300" : ""}`}
+                >
+                  {/* Left accent line */}
+                  <div
+                    className={`absolute left-0 top-0 bottom-0 w-[2px] transition-opacity duration-300 ${
+                      project.featured
+                        ? "opacity-100"
+                        : isCenter
+                        ? "opacity-0 group-hover:opacity-100"
+                        : "opacity-0"
+                    }`}
+                    style={{
+                      background: `linear-gradient(to bottom, transparent, ${project.tagColor}, transparent)`,
+                    }}
+                  />
 
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="relative block p-7 md:p-9"
-              >
-                {/* Top row */}
-                <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
-                  <div className="flex items-center gap-3 flex-wrap">
-                    {/* Featured badge */}
-                    {project.featured && (
-                      <span className="font-mono text-[10px] px-2 py-0.5 rounded-md font-semibold tracking-wider uppercase bg-[#0d9488]/15 text-[#0d9488] border border-[#0d9488]/30">
-                        ★ Featured
-                      </span>
-                    )}
-                    {/* Tag pill */}
-                    <span
-                      className="font-mono text-[11px] px-2.5 py-1 rounded-md font-medium tracking-wide"
-                      style={{
-                        color: project.tagColor,
-                        backgroundColor: `${project.tagColor}12`,
-                        border: `1px solid ${project.tagColor}28`,
-                      }}
-                    >
-                      {project.tag}
-                    </span>
-                    <span className="font-mono text-[11px] text-[#3a3a48]">
-                      {project.year}
-                    </span>
-                  </div>
-                  {/* Arrow icon */}
-                  <motion.span
-                    className="text-[#3a3a48] group-hover:text-[#8b8b9a] transition-colors duration-200 text-lg hidden sm:block"
-                    whileHover={{ rotate: 45 }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    ↗
-                  </motion.span>
-                </div>
-
-                {/* Title */}
-                <h3 className={`font-heading font-bold text-[#e8e8ec] mb-3 group-hover:text-[#f8f8f8] transition-colors duration-200 ${
-                  project.featured ? "text-2xl md:text-3xl" : "text-xl md:text-2xl"
-                }`}>
-                  {project.title}
-                </h3>
-
-                {/* Description */}
-                <p className="font-body text-[#6a6a7a] text-sm leading-relaxed mb-7 max-w-2xl group-hover:text-[#8b8b9a] transition-colors duration-200">
-                  {project.description}
-                </p>
-
-                {/* Bottom row */}
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  {/* Tech badges */}
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.map((t) => (
-                      <span
-                        key={t}
-                        className="font-mono text-[11px] px-2.5 py-1 bg-[#0a0a0b] border border-[#1a1a1f] text-[#4a4a5a] rounded-lg group-hover:border-[#252530] group-hover:text-[#6a6a7a] transition-all duration-200"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Highlight */}
-                  <div className="flex items-center gap-2">
+                  {/* Subtle glow when active */}
+                  {isCenter && (
                     <div
-                      className="w-1.5 h-1.5 rounded-full"
-                      style={{ backgroundColor: project.tagColor }}
+                      className="absolute inset-0 opacity-100 pointer-events-none rounded-2xl"
+                      style={{
+                        background: `radial-gradient(circle at 0% 50%, ${project.tagColor}06 0%, transparent 50%)`,
+                      }}
                     />
-                    <span className="font-mono text-[11px] text-[#4a4a5a]">
-                      {project.highlight}
-                    </span>
-                  </div>
-                </div>
-              </a>
-            </motion.article>
-          ))}
+                  )}
+
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative block p-6 md:p-8 h-full"
+                  >
+                    {/* Top row */}
+                    <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
+                      <div className="flex items-center gap-3 flex-wrap">
+                        {project.featured && (
+                          <span className="font-mono text-[10px] px-2 py-0.5 rounded-md font-semibold tracking-wider uppercase bg-[#0d9488]/15 text-[#0d9488] border border-[#0d9488]/30">
+                            ★ Featured
+                          </span>
+                        )}
+                        <span
+                          className="font-mono text-[11px] px-2.5 py-1 rounded-md font-medium tracking-wide"
+                          style={{
+                            color: project.tagColor,
+                            backgroundColor: `${project.tagColor}12`,
+                            border: `1px solid ${project.tagColor}28`,
+                          }}
+                        >
+                          {project.tag}
+                        </span>
+                        <span className="font-mono text-[11px] text-[#3a3a48]">
+                          {project.year}
+                        </span>
+                      </div>
+                      <motion.span
+                        className="text-[#3a3a48] hover:text-[#8b8b9a] transition-colors duration-200 text-lg hidden sm:block"
+                        whileHover={{ rotate: 45 }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        ↗
+                      </motion.span>
+                    </div>
+
+                    {/* Title */}
+                    <h3
+                      className={`font-heading font-bold text-[#e8e8ec] hover:text-[#f8f8f8] transition-colors duration-200 mb-2.5 ${
+                        project.featured
+                          ? "text-2xl md:text-3xl"
+                          : "text-xl md:text-2xl"
+                      }`}
+                    >
+                      {project.title}
+                    </h3>
+
+                    {/* Description */}
+                    <p className="font-body text-[#6a6a7a] text-sm leading-relaxed mb-5 max-w-2xl line-clamp-3">
+                      {project.description}
+                    </p>
+
+                    {/* Bottom row */}
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex flex-wrap gap-2">
+                        {project.tech.slice(0, 5).map((t) => (
+                          <span
+                            key={t}
+                            className="font-mono text-[11px] px-2.5 py-1 bg-[#0a0a0b] border border-[#1a1a1f] text-[#4a4a5a] rounded-lg"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                        {project.tech.length > 5 && (
+                          <span className="font-mono text-[11px] px-2.5 py-1 bg-[#0a0a0b] border border-[#1a1a1f] text-[#3a3a48] rounded-lg">
+                            +{project.tech.length - 5}
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div
+                          className="w-1.5 h-1.5 rounded-full flex-shrink-0"
+                          style={{ backgroundColor: project.tagColor }}
+                        />
+                        <span className="font-mono text-[11px] text-[#4a4a5a]">
+                          {project.highlight}
+                        </span>
+                      </div>
+                    </div>
+                  </a>
+                </motion.article>
+              );
+            })}
+          </div>
+
+          {/* Side navigation */}
+          <div className="flex flex-col items-center gap-3 pt-2 pb-2 flex-shrink-0">
+            <button
+              onClick={() => navigate(-1)}
+              disabled={activeIndex === 0}
+              className="w-7 h-7 flex items-center justify-center text-[#3a3a48] hover:text-[#0ea5e9] disabled:opacity-20 disabled:cursor-not-allowed transition-colors duration-200 text-base"
+              aria-label="Previous project"
+            >
+              ↑
+            </button>
+
+            <div className="flex flex-col items-center gap-1.5">
+              {PROJECTS.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setActiveIndex(i)}
+                  aria-label={`Go to project ${i + 1}`}
+                  className={`rounded-full transition-all duration-300 ${
+                    i === activeIndex
+                      ? "w-[3px] h-6 bg-[#0ea5e9]"
+                      : "w-[3px] h-[5px] bg-[#2a2a35] hover:bg-[#3a3a48]"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <button
+              onClick={() => navigate(1)}
+              disabled={activeIndex === PROJECTS.length - 1}
+              className="w-7 h-7 flex items-center justify-center text-[#3a3a48] hover:text-[#0ea5e9] disabled:opacity-20 disabled:cursor-not-allowed transition-colors duration-200 text-base"
+              aria-label="Next project"
+            >
+              ↓
+            </button>
+          </div>
+        </div>
+
+        {/* Project counter */}
+        <div className="flex items-center justify-center mt-6 gap-2">
+          <span className="font-mono text-xs text-[#2a2a35]">
+            {String(activeIndex + 1).padStart(2, "0")}
+          </span>
+          <div className="h-px w-24 bg-[#1a1a1f]">
+            <div
+              className="h-full bg-[#0ea5e9]/50 transition-all duration-500"
+              style={{ width: `${((activeIndex + 1) / PROJECTS.length) * 100}%` }}
+            />
+          </div>
+          <span className="font-mono text-xs text-[#2a2a35]">
+            {String(PROJECTS.length).padStart(2, "0")}
+          </span>
         </div>
       </div>
     </section>
